@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>مربط خيل «أوصاف» — شغف .. تجربة .. وامتياز</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0f0d0a;
+      --bg-card: rgba(27, 23, 18, 0.94);
+      --bg-card-soft: rgba(38, 32, 24, 0.88);
+      --gold: #d4af37;
+      --gold-light: #f1d27a;
+      --gold-dark: #9c7a1d;
+      --text-main: #f7f3ea;
+      --text-muted: #c7bba6;
+      --border: rgba(212, 175, 55, 0.25);
+      --danger: #e05a47;
+      --success: #2ea063;
+      --info: #3b82f6;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --radius: 18px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at top right, rgba(212, 175, 55, 0.14), transparent 42%),
+        radial-gradient(circle at bottom left, rgba(156, 122, 29, 0.14), transparent 45%),
+        var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      line-height: 1.65;
+      touch-action: manipulation;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      touch-action: manipulation;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      user-select: none;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* شاشة الدخول */
+    #entry-screen {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(20px + var(--safe-top)) 16px calc(24px + var(--safe-bottom));
+    }
+
+    .entry-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .brand-emblem {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(212, 175, 55, 0.06));
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.18);
+    }
+
+    .entry-title {
+      margin: 0;
+      font-family: 'Aref Ruqaa', 'Cairo', serif;
+      font-size: 32px;
+      color: var(--gold-light);
+      line-height: 1.3;
+    }
+
+    .entry-tagline {
+      margin: 6px 0 22px;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .form-group {
+      text-align: right;
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(15, 13, 10, 0.85);
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-control:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+    }
+
+    textarea.input-control {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      color: #16120b;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-outline {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.2);
+    }
+
+    .btn-success {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(46, 160, 99, 0.18);
+      color: #6ee7a8;
+      border: 1px solid rgba(46, 160, 99, 0.45);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .btn-danger {
+      padding: 9px 13px;
+      border-radius: 12px;
+      background: rgba(224, 90, 71, 0.16);
+      color: #ff9c8e;
+      border: 1px solid rgba(224, 90, 71, 0.4);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .error-msg {
+      color: #ff8c7a;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    /* التطبيق الرئيسي */
+    #app-shell {
+      min-height: 100dvh;
+      padding-bottom: calc(36px + var(--safe-bottom));
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(18, 15, 11, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + var(--safe-top)) 16px 12px;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mini-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-mini h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--gold-light);
+      line-height: 1.2;
+    }
+
+    .brand-mini p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+    }
+
+    .pill.saved {
+      background: rgba(46, 160, 99, 0.14);
+      border-color: rgba(46, 160, 99, 0.35);
+      color: #7ee2ad;
+    }
+
+    .pill.syncing {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: rgba(212, 175, 55, 0.35);
+      color: var(--gold-light);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 0;
+    }
+
+    .welcome-banner {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(27, 23, 18, 0.94));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .welcome-banner h2 {
+      margin: 0;
+      font-size: 18px;
+      color: var(--gold-light);
+    }
+
+    .welcome-banner p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .tabs-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .tabs-bar .tab-btn:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .tab-btn {
+      padding: 12px 10px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(212, 175, 55, 0.09));
+      color: var(--gold-light);
+      border-color: var(--gold);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.14);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 660px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-card {
+      background: var(--bg-card-soft);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .item-media {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #14110d;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .price-tag {
+      font-size: 17px;
+      font-weight: 900;
+      color: #8ce9b5;
+    }
+
+    .booking-code-box {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px dashed var(--gold);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .booking-code-val {
+      font-family: monospace;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+    }
+
+    .actions-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row-item {
+      background: rgba(15, 13, 10, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* نافذة رمز المدرب */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: calc(20px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 200;
+      background: #1f1a13;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 14px;
+      color: var(--text-muted);
+      border: 1px dashed rgba(212, 175, 55, 0.22);
+      border-radius: 14px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة الدخول الفورية -->
+  <section id="entry-screen">
+    <div class="entry-box">
+      <div class="brand-emblem">🐎</div>
+      <h1 class="entry-title">مربط خيل «أوصاف»</h1>
+      <p class="entry-tagline">شغف .. تجربة .. وامتياز</p>
+
+      <form id="entry-form" novalidate>
+        <div class="form-group">
+          <label for="visitor-name">الاسم الكامل</label>
+          <input
+            id="visitor-name"
+            class="input-control"
+            type="text"
+            placeholder="اكتب اسمك هنا"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="visitor-age">العمر</label>
+          <input
+            id="visitor-age"
+            class="input-control"
+            type="number"
+            inputmode="numeric"
+            min="4"
+            max="110"
+            placeholder="مثال: 22"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-gold">دخول إلى مربط أوصاف</button>
+        <div id="entry-error" class="error-msg"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- التطبيق الرئيسي -->
+  <div id="app-shell" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-mini">
+          <div class="brand-mini-icon">🐎</div>
+          <div>
+            <h1>مربط خيل «أوصاف»</h1>
+            <p>شغف .. تجربة .. وامتياز</p>
+          </div>
+        </div>
+
+        <div class="status-strip">
+          <span id="save-pill" class="pill saved">● محفوظ تلقائياً</span>
+          <span id="cloud-pill" class="pill">☁️ جاهز للمزامنة</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="welcome-banner">
+        <div>
+          <h2 id="welcome-title">مرحباً بك</h2>
+          <p id="welcome-subtitle">استعرض العروض والخدمات والطلعات الخارجية واحجز رقمك الفوري مباشرة.</p>
+        </div>
+        <button id="change-visitor-btn" type="button" class="btn-outline">تعديل الاسم / العمر</button>
+      </div>
+
+      <nav class="tabs-bar" aria-label="أقسام المربط">
+        <button type="button" class="tab-btn active" data-tab="ads">📢 الإعلانات والحجوزات</button>
+        <button type="button" class="tab-btn" data-tab="services">✨ الخدمات والأسعار</button>
+        <button type="button" class="tab-btn" data-tab="outings">🌄 الطلعات الخارجية</button>
+        <button type="button" class="tab-btn" data-tab="horses">🐴 الخيل والسجلات</button>
+        <button type="button" class="tab-btn" data-tab="trainer">🔐 خانة المدرب</button>
+      </nav>
+
+      <!-- 1. الإعلانات والحجوزات -->
+      <section id="tab-ads" class="panel active">
+        <div class="card">
+          <h3 class="card-title">إعلانات وعروض مربط «أوصاف»</h3>
+          <div id="ads-list" class="grid-2"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">تأكيد حجز جديد والحصول على رقم حجز فوري</h3>
+          <form id="booking-form" class="grid-2">
+            <div class="form-group">
+              <label for="booking-type">نوع الحجز</label>
+              <select id="booking-type" class="input-control">
+                <option value="حجز إعلان / عرض">حجز إعلان / عرض</option>
+                <option value="حجز خدمة / نشاط">حجز خدمة / نشاط</option>
+                <option value="حجز طلعة خارجية">حجز طلعة خارجية</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="booking-target">اختر العرض أو الخدمة أو الطلعة</label>
+              <select id="booking-target" class="input-control"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="booking-date">التاريخ المفضل</label>
+              <input id="booking-date" type="date" class="input-control" required />
+            </div>
+
+            <div class="form-group">
+              <label for="booking-notes">ملاحظات إضافية (اختياري)</label>
+              <input id="booking-notes" type="text" class="input-control" placeholder="مثال: صباحاً أو مع مرافق" />
+            </div>
+
+            <div style="grid-column: 1 / -1;">
+              <button type="submit" class="btn-gold">إصدار رقم حجز فوري</button>
+            </div>
+          </form>
+
+          <div id="latest-booking-box" class="booking-code-box hidden">
+            <div>
+              <div class="muted">رقم الحجز الفوري الخاص بك:</div>
+              <div id="latest-booking-code" class="booking-code-val"></div>
+              <div id="latest-booking-summary" class="muted"></div>
+            </div>
+            <button id="copy-latest-code-btn" type="button" class="btn-outline">نسخ الرقم</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">حجوزاتي المسجلة</h3>
+          <div id="my-bookings-list" class="list-stack"></div>
+        </div>
+      </section>
+
+      <!-- 2. الخدمات والأسعار -->
+      <section id="tab-services" class="panel">
+        <div class="card">
+          <h3 class="card-title">الخدمات والأنشطة المتاحة</h3>
+          <div id="services-list" class="grid-3"></div>
+        </div>
+      </section>
+
+      <!-- 3. الطلعات الخارجية -->
+      <section id="tab-outings" class="panel">
+        <div class="card">
+          <h3 class="card-title">الطلعات الخارجية ومسارات الركوب</h3>
+          <div id="outings-list" class="grid-2"></div>
+        </div>
+      </section>
+
+      <!-- 4. الخيل والسجلات -->
+      <section id="tab-horses" class="panel">
+        <div class="card">
+          <h3 class="card-title">خيل المربط وسجلاتها</h3>
+          <div id="horses-list" class="grid-2"></div>
+        </div>
+      </section>
+
+      <!-- 5. خانة المدرب -->
+      <section id="tab-trainer" class="panel">
+        <div id="trainer-locked-card" class="card" style="text-align:center; padding: 30px 18px;">
+          <div style="font-size: 40px; margin-bottom: 10px;">🔐</div>
+          <h3 class="card-title" style="justify-content:center;">خانة المدرب محمية</h3>
+          <p class="muted" style="max-width: 440px; margin: 0 auto 18px;">
+            إدارة الإعلانات والخدمات والأسعار والطلعات والخيل والحجوزات والنسخ الاحتياطي متاحة للمدرب فقط.
+          </p>
+          <button id="open-pin-modal-btn" type="button" class="btn-gold" style="max-width: 260px;">إدخال رمز المدرب</button>
+        </div>
+
+        <div id="trainer-dashboard" class="hidden">
+          <div class="card">
+            <div class="card-title">
+              <span>لوحة تحكم المدرب — مربط «أوصاف»</span>
+              <button id="lock-trainer-btn" type="button" class="btn-danger">قفل الخانة</button>
+            </div>
+            <p class="muted">جميع الإضافات والتعديلات تُحفظ تلقائياً وتُزامن فوراً.</p>
+          </div>
+
+          <div class="grid-2">
+            <!-- إضافة إعلان -->
+            <div class="card">
+              <h3 class="card-title">إضافة إعلان جديد</h3>
+              <form id="add-ad-form">
+                <div class="form-group">
+                  <label for="ad-title">عنوان الإعلان</label>
+                  <input id="ad-title" type="text" class="input-control" placeholder="مثال: عرض ركوب نهاية الأسبوع" required />
+                </div>
+                <div class="form-group">
+                  <label for="ad-desc">تفاصيل الإعلان</label>
+                  <textarea id="ad-desc" class="input-control" placeholder="اكتب تفاصيل العرض أو الإعلان..." required></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="ad-media">رابط صورة أو فيديو (اختياري)</label>
+                  <input id="ad-media" type="url" class="input-control" placeholder="https://..." />
+                </div>
+                <button type="submit" class="btn-gold">نشر الإعلان وحفظه</button>
+              </form>
+            </div>
+
+            <!-- إضافة خدمة -->
+            <div class="card">
+              <h3 class="card-title">إضافة خدمة أو نشاط</h3>
+              <form id="add-service-form">
+                <div class="form-group">
+                  <label for="service-name">اسم الخدمة</label>
+                  <input id="service-name" type="text" class="input-control" placeholder="مثال: جلسة تدريب فردية" required />
+                </div>
+                <div class="form-group">
+                  <label for="service-price">السعر (ر.س)</label>
+                  <input id="service-price" type="number" min="0" step="1" class="input-control" placeholder="150" required />
+                </div>
+                <div class="form-group">
+                  <label for="service-desc">وصف الخدمة</label>
+                  <textarea id="service-desc" class="input-control" placeholder="مدة الجلسة ومستواها..." required></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="service-media">رابط صورة أو وسائط (اختياري)</label>
+                  <input id="service-media" type="url" class="input-control" placeholder="https://..." />
+                </div>
+                <button type="submit" class="btn-gold">إضافة الخدمة وحفظها</button>
+              </form>
+            </div>
+
+            <!-- إضافة طلعة خارجية -->
+            <div class="card">
+              <h3 class="card-title">إضافة طلعة خارجية</h3>
+              <form id="add-outing-form">
+                <div class="form-group">
+                  <label for="outing-title">عنوان الطلعة</label>
+                  <input id="outing-title" type="text" class="input-control" placeholder="مثال: مسير الغروب الصحراوي" required />
+                </div>
+                <div class="form-group">
+                  <label for="outing-location">الموقع / المسار</label>
+                  <input id="outing-location" type="text" class="input-control" placeholder="مثال: كثبان المنطقة الشرقية" required />
+                </div>
+                <div class="form-group">
+                  <label for="outing-price">الرسوم (ر.س)</label>
+                  <input id="outing-price" type="number" min="0" step="1" class="input-control" placeholder="250" required />
+                </div>
+                <div class="form-group">
+                  <label for="outing-desc">تفاصيل الطلعة</label>
+                  <textarea id="outing-desc" class="input-control" placeholder="المدة، التوقيت، وما يشمله..." required></textarea>
+                </div>
+                <button type="submit" class="btn-gold">إضافة الطلعة وحفظها</button>
+              </form>
+            </div>
+
+            <!-- إضافة حصان وسجل -->
+            <div class="card">
+              <h3 class="card-title">إضافة حصان وسجل</h3>
+              <form id="add-horse-form">
+                <div class="form-group">
+                  <label for="horse-name">اسم الحصان</label>
+                  <input id="horse-name" type="text" class="input-control" placeholder="مثال: سهيل" required />
+                </div>
+                <div class="form-group">
+                  <label for="horse-breed">السلالة / الفئة</label>
+                  <input id="horse-breed" type="text" class="input-control" placeholder="عربي أصيل — هادئ للمبتدئين" required />
+                </div>
+                <div class="form-group">
+                  <label for="horse-record">السجل والملاحظات</label>
+                  <textarea id="horse-record" class="input-control" placeholder="حالة اللياقة، التطعيمات، وملاحظات الركوب..." required></textarea>
+                </div>
+                <button type="submit" class="btn-gold">حفظ سجل الحصان</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- إدارة الحجوزات -->
+          <div class="card">
+            <h3 class="card-title">إدارة جميع الحجوزات وأرقامها</h3>
+            <div id="trainer-bookings-list" class="list-stack"></div>
+          </div>
+
+          <!-- النسخ الاحتياطي والاستعادة JSON -->
+          <div class="card">
+            <h3 class="card-title">النسخ الاحتياطي والاستعادة (JSON)</h3>
+            <div class="actions-row" style="margin-bottom: 12px;">
+              <button id="export-json-btn" type="button" class="btn-success">تصدير نسخة JSON</button>
+              <label class="btn-outline" style="cursor:pointer;">
+                استيراد ملف JSON
+                <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+            </div>
+            <textarea id="json-transfer-box" class="input-control" placeholder="يمكنك نسخ JSON من هنا أو لصق نسخة JSON لاستعادتها..."></textarea>
+            <div class="actions-row" style="margin-top: 10px;">
+              <button id="apply-json-text-btn" type="button" class="btn-outline">استعادة من النص أعلاه</button>
+              <button id="force-sync-btn" type="button" class="btn-outline">مزامنة فورية الآن</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- نافذة رمز المدرب -->
+  <div id="pin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+    <div class="modal-box">
+      <h3 id="pin-modal-title" style="margin:0 0 8px; color:var(--gold-light);">رمز دخول المدرب</h3>
+      <p class="muted" style="margin:0 0 14px;">أدخل الرمز السري للوصول إلى لوحة المدرب.</p>
+      <form id="pin-form">
+        <div class="form-group">
+          <input
+            id="pin-input"
+            type="password"
+            inputmode="numeric"
+            maxlength="12"
+            class="input-control"
+            style="text-align:center; font-size:20px; letter-spacing:6px;"
+            placeholder="••••"
+            autocomplete="off"
+            required
+          />
+        </div>
+        <div class="actions-row" style="justify-content:center;">
+          <button type="submit" class="btn-gold" style="flex:1;">تأكيد</button>
+          <button id="close-pin-modal-btn" type="button" class="btn-outline">إلغاء</button>
+        </div>
+        <div id="pin-error" class="error-msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const TRAINER_CODE = "0011";
+      const SUPABASE_URL = "https://plkxdrxohmrirhlnpupq.supabase.co";
+      const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBsa3hkcnhvaG1yaXJobG5wdXBxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDE4MTQyNDIsImV4cCI6MjA1NzM5MDI0Mn0.m1p2t0l7q9v5w3x8y6z4a2b1c0d9e8f7g6h5i4j3k2l";
+      const SUPABASE_TABLE = "awsaf_store";
+      const STORE_RECORD_ID = "awsaf_main_state";
+
+      const STORAGE_KEYS = {
+        state: "awsaf_stable_state_v1",
+        visitor: "awsaf_visitor_profile_v1",
+        trainerUnlocked: "awsaf_trainer_session_v1"
+      };
+
+      const DEFAULT_STATE = {
+        updatedAt: Date.now(),
+        ads: [
+          {
+            id: "ad-1",
+            title: "تجربة ركوب الخيل الملكية في «أوصاف»",
+            desc: "جلسة تعريفية وركوب بإشراف مباشر مع مدربين مختصين في أجواء هادئة ومميزة.",
+            media: ""
+          },
+          {
+            id: "ad-2",
+            title: "باقات العائلات والزوار — شغف .. تجربة .. وامتياز",
+            desc: "احجز مقعدك أو حجز مجموعتك مسبقاً واحصل على رقم حجز فوري مؤكد.",
+            media: ""
+          }
+        ],
+        services: [
+          {
+            id: "srv-1",
+            name: "ركوب حر للمبتدئين",
+            price: 120,
+            desc: "جولة آمنة وممتعة مناسبة لمن يخوض التجربة لأول مرة مع إرشاد عملي.",
+            media: ""
+          },
+          {
+            id: "srv-2",
+            name: "حصة تدريب وتأسيس",
+            price: 180,
+            desc: "التركيز على التوازن، التحكم باللجام، وفهم حركة الخيل خطوة بخطوة.",
+            media: ""
+          },
+          {
+            id: "srv-3",
+            name: "جلسة تصوير مع الخيل",
+            price: 220,
+            desc: "تنسيق لحظات مميزة مع خيل المربط في إضاءة طبيعية خلابة.",
+            media: ""
+          }
+        ],
+        outings: [
+          {
+            id: "out-1",
+            title: "طلعة الغروب في البر",
+            location: "مسار الكثبان المفتوحة",
+            price: 250,
+            desc: "انطلاقة قبل الغروب في أجواء صحراوية هادئة مع متابعة كاملة.",
+            media: ""
+          },
+          {
+            id: "out-2",
+            title: "مسير الفجر الصباحي",
+            location: "المسار الرملي الشمالي",
+            price: 230,
+            desc: "ركوب صباحي منعش في هدوء الفجر مع توقفات قصيرة.",
+            media: ""
+          }
+        ],
+        horses: [
+          {
+            id: "hrs-1",
+            name: "شاهين",
+            breed: "عربي أصيل",
+            record: "هادئ ومنضبط — مناسب للركوب التدريبي والرحلات المنظمة."
+          },
+          {
+            id: "hrs-2",
+            name: "ريم",
+            breed: "عربي — رشيقة",
+            record: "سريعة الاستجابة ومثالية للفرسان ذوي الخبرة المتوسطة والمتقدمة."
+          }
+        ],
+        bookings: []
+      };
+
+      let appState = cloneData(DEFAULT_STATE);
+      let visitor = null;
+      let trainerUnlocked = false;
+      let idbPromise = null;
+      let cloudSyncTimer = null;
+
+      function cloneData(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function uid(prefix = "id") {
+        return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function generateBookingCode() {
+        const year = new Date().getFullYear();
+        const randomNum = Math.floor(1000 + Math.random() * 9000);
+        return `AWS-${year}-${randomNum}`;
+      }
+
+      function showToast(message) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = message;
+        el.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          el.classList.remove("show");
+        }, 2600);
+      }
+
+      function setSaveStatus(text, mode = "saved") {
+        const pill = document.getElementById("save-pill");
+        if (!pill) return;
+        pill.textContent = text;
+        pill.className = `pill ${mode}`;
+      }
+
+      function setCloudStatus(text, mode = "") {
+        const pill = document.getElementById("cloud-pill");
+        if (!pill) return;
+        pill.textContent = text;
+        pill.className = `pill ${mode}`.trim();
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function isSafeUrl(url) {
+        if (!url) return false;
+        try {
+          const parsed = new URL(url);
+          return parsed.protocol === "https:" || parsed.protocol === "http:";
+        } catch {
+          return false;
+        }
+      }
+
+      // IndexedDB helper
+      function openIDB() {
+        if (idbPromise) return idbPromise;
+        idbPromise = new Promise((resolve) => {
+          if (!("indexedDB" in window)) {
+            resolve(null);
+            return;
+          }
+          try {
+            const req = indexedDB.open("AwsafStablesDB", 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains("kv")) {
+                db.createObjectStore("kv");
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch {
+            resolve(null);
+          }
+        });
+        return idbPromise;
+      }
+
+      async function writeIDB(key, value) {
+        const db = await openIDB();
+        if (!db) return;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction("kv", "readwrite");
+            tx.objectStore("kv").put(value, key);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch {
+            resolve(false);
+          }
+        });
+      }
+
+      async function readIDB(key) {
+        const db = await openIDB();
+        if (!db) return null;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction("kv", "readonly");
+            const req = tx.objectStore("kv").get(key);
+            req.onsuccess = () => resolve(req.result ?? null);
+            req.onerror = () => resolve(null);
+          } catch {
+            resolve(null);
+          }
+        });
+      }
+
+      function normalizeState(raw) {
+        const base = cloneData(DEFAULT_STATE);
+        if (!raw || typeof raw !== "object") return base;
+        return {
+          updatedAt: Number(raw.updatedAt) || Date.now(),
+          ads: Array.isArray(raw.ads) ? raw.ads : base.ads,
+          services: Array.isArray(raw.services) ? raw.services : base.services,
+          outings: Array.isArray(raw.outings) ? raw.outings : base.outings,
+          horses: Array.isArray(raw.horses) ? raw.horses : base.horses,
+          bookings: Array.isArray(raw.bookings) ? raw.bookings : []
+        };
+      }
+
+      function writeUrlHashBackup(serialized) {
+        try {
+          if (serialized.length > 24000) return;
+          const encoded = encodeURIComponent(serialized);
+          const nextHash = `#awsaf=${encoded}`;
+          if (window.location.hash !== nextHash) {
+            history.replaceState(null, "", nextHash);
+          }
+        } catch {
+          // تجاهل في حال عدم توفر صلاحية تعديل الرابط
+        }
+      }
+
+      function readUrlHashBackup() {
+        try {
+          const hash = window.location.hash || "";
+          if (!hash.startsWith("#awsaf=")) return null;
+          const decoded = decodeURIComponent(hash.slice(7));
+          return JSON.parse(decoded);
+        } catch {
+          return null;
+        }
+      }
+
+      function writeWindowNameBackup(serialized) {
+        try {
+          if (serialized.length > 400000) return;
+          window.name = JSON.stringify({
+            ...(safeParseJson(window.name) || {}),
+            awsaf_state: serialized
+          });
+        } catch {
+          // تجاهل
+        }
+      }
+
+      function readWindowNameBackup() {
+        try {
+          const parsed = safeParseJson(window.name);
+          if (parsed && typeof parsed.awsaf_state === "string") {
+            return JSON.parse(parsed.awsaf_state);
+          }
+          return null;
+        } catch {
+          return null;
+        }
+      }
+
+      function safeParseJson(str) {
+        if (!str || typeof str !== "string") return null;
+        try {
+          return JSON.parse(str);
+        } catch {
+          return null;
+        }
+      }
+
+      function saveVisitorProfile(profile) {
+        visitor = profile;
+        try {
+          localStorage.setItem(STORAGE_KEYS.visitor, JSON.stringify(profile));
+        } catch {}
+        try {
+          sessionStorage.setItem(STORAGE_KEYS.visitor, JSON.stringify(profile));
+        } catch {}
+        writeIDB(STORAGE_KEYS.visitor, profile);
+      }
+
+      async function loadVisitorProfile() {
+        let candidate = null;
+        try {
+          candidate = safeParseJson(localStorage.getItem(STORAGE_KEYS.visitor));
+        } catch {}
+        if (!candidate) {
+          try {
+            candidate = safeParseJson(sessionStorage.getItem(STORAGE_KEYS.visitor));
+          } catch {}
+        }
+        if (!candidate) {
+          candidate = await readIDB(STORAGE_KEYS.visitor);
+        }
+        if (candidate && candidate.name && Number(candidate.age) > 0) {
+          visitor = {
+            name: String(candidate.name).trim(),
+            age: Number(candidate.age)
+          };
+          return visitor;
+        }
+        return null;
+      }
+
+      async function loadLocalState() {
+        const candidates = [];
+
+        try {
+          const lsVal = safeParseJson(localStorage.getItem(STORAGE_KEYS.state));
+          if (lsVal) candidates.push(normalizeState(lsVal));
+        } catch {}
+
+        try {
+          const ssVal = safeParseJson(sessionStorage.getItem(STORAGE_KEYS.state));
+          if (ssVal) candidates.push(normalizeState(ssVal));
+        } catch {}
+
+        const wnVal = readWindowNameBackup();
+        if (wnVal) candidates.push(normalizeState(wnVal));
+
+        const hashVal = readUrlHashBackup();
+        if (hashVal) candidates.push(normalizeState(hashVal));
+
+        const idbVal = await readIDB(STORAGE_KEYS.state);
+        if (idbVal) candidates.push(normalizeState(idbVal));
+
+        if (!candidates.length) {
+          return cloneData(DEFAULT_STATE);
+        }
+
+        candidates.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        return candidates[0];
+      }
+
+      function persistAllLayers(triggerCloud = true) {
+        appState.updatedAt = Date.now();
+        const serialized = JSON.stringify(appState);
+
+        setSaveStatus("● جاري الحفظ...", "syncing");
+
+        try {
+          localStorage.setItem(STORAGE_KEYS.state, serialized);
+        } catch {}
+
+        try {
+          sessionStorage.setItem(STORAGE_KEYS.state, serialized);
+        } catch {}
+
+        writeWindowNameBackup(serialized);
+        writeUrlHashBackup(serialized);
+        writeIDB(STORAGE_KEYS.state, cloneData(appState));
+
+        setSaveStatus("● محفوظ تلقائياً", "saved");
+
+        if (triggerCloud) {
+          scheduleCloudSync();
+        }
+      }
+
+      function scheduleCloudSync() {
+        clearTimeout(cloudSyncTimer);
+        setCloudStatus("☁️ بانتظار المزامنة...", "syncing");
+        cloudSyncTimer = setTimeout(() => {
+          syncToSupabase();
+        }, 450);
+      }
+
+      async function syncToSupabase() {
+        if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !SUPABASE_TABLE) return;
+        setCloudStatus("☁️ جاري المزامنة...", "syncing");
+        try {
+          const endpoint = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?on_conflict=id`;
+          const payload = [
+            {
+              id: STORE_RECORD_ID,
+              payload: appState,
+              updated_at: new Date(appState.updatedAt || Date.now()).toISOString()
+            }
+          ];
+
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+              Prefer: "resolution=merge-duplicates,return=minimal"
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (res.ok) {
+            setCloudStatus("☁️ متزامن مع السحابة", "saved");
+          } else {
+            setCloudStatus("☁️ محفوظ محلياً", "");
+          }
+        } catch {
+          setCloudStatus("☁️ محفوظ محلياً", "");
+        }
+      }
+
+      async function pullFromSupabaseIfNewer() {
+        if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !SUPABASE_TABLE) return;
+        try {
+          const endpoint = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.${encodeURIComponent(STORE_RECORD_ID)}&select=payload,updated_at`;
+          const res = await fetch(endpoint, {
+            method: "GET",
+            headers: {
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+            }
+          });
+          if (!res.ok) return;
+          const rows = await res.json();
+          if (Array.isArray(rows) && rows.length && rows[0].payload) {
+            const remoteState = normalizeState(rows[0].payload);
+            const remoteTime = Number(remoteState.updatedAt) || new Date(rows[0].updated_at || 0).getTime() || 0;
+            const localTime = Number(appState.updatedAt) || 0;
+            if (remoteTime > localTime) {
+              appState = remoteState;
+              persistAllLayers(false);
+              renderAll();
+              setCloudStatus("☁️ محدّث من السحابة", "saved");
+            } else {
+              setCloudStatus("☁️ جاهز للمزامنة", "");
+            }
+          }
+        } catch {
+          setCloudStatus("☁️ وضع محلي نشط", "");
+        }
+      }
+
+      // العرض والتصيير
+      function renderAll() {
+        renderWelcome();
+        renderAds();
+        renderServices();
+        renderOutings();
+        renderHorses();
+        populateBookingTargets();
+        renderMyBookings();
+        renderTrainerDashboard();
+      }
+
+      function renderWelcome() {
+        const titleEl = document.getElementById("welcome-title");
+        const subEl = document.getElementById("welcome-subtitle");
+        if (visitor) {
+          titleEl.textContent = `أهلاً بك يا ${visitor.name}`;
+          subEl.textContent = `العمر: ${visitor.age} سنة — مربط خيل «أوصاف» يرحب بك.`;
+        }
+      }
+
+      function renderMediaElement(mediaUrl, altText) {
+        if (!isSafeUrl(mediaUrl)) return "";
+        return `<img src="${escapeHtml(mediaUrl)}" alt="${escapeHtml(altText)}" class="item-media" loading="lazy" />`;
+      }
+
+      function renderAds() {
+        const container = document.getElementById("ads-list");
+        if (!appState.ads.length) {
+          container.innerHTML = `<div class="empty-state">لا توجد إعلانات حالياً.</div>`;
+          return;
+        }
+        container.innerHTML = appState.ads
+          .map(
+            (ad) => `
+          <article class="item-card">
+            <div>
+              ${renderMediaElement(ad.media, ad.title)}
+              <div style="margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <h4 style="margin:0; font-size:16px; color:var(--gold-light);">${escapeHtml(ad.title)}</h4>
+                <span class="badge">إعلان</span>
+              </div>
+              <p class="muted" style="margin:8px 0 0;">${escapeHtml(ad.desc)}</p>
+            </div>
+            <div class="actions-row">
+              <button type="button" class="btn-outline" onclick="window.__awsafQuickBook('حجز إعلان / عرض', ${JSON.stringify(ad.title)})">
+                احجز هذا العرض
+              </button>
+            </div>
+          </article>
+        `
+          )
+          .join("");
+      }
+
+      function renderServices() {
+        const container = document.getElementById("services-list");
+        if (!appState.services.length) {
+          container.innerHTML = `<div class="empty-state">لا توجد خدمات مضافة حالياً.</div>`;
+          return;
+        }
+        container.innerHTML = appState.services
+          .map(
+            (srv) => `
+          <article class="item-card">
+            <div>
+              ${renderMediaElement(srv.media, srv.name)}
+              <div style="margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <h4 style="margin:0; font-size:16px; color:var(--gold-light);">${escapeHtml(srv.name)}</h4>
+                <span class="price-tag">${Number(srv.price) || 0} ر.س</span>
+              </div>
+              <p class="muted" style="margin:8px 0 0;">${escapeHtml(srv.desc)}</p>
+            </div>
+            <div class="actions-row">
+              <button type="button" class="btn-gold" style="padding:10px 14px; font-size:14px;" onclick="window.__awsafQuickBook('حجز خدمة / نشاط', ${JSON.stringify(srv.name)})">
+                حجز الخدمة
+              </button>
+              ${
+                trainerUnlocked
+                  ? `<button type="button" class="btn-outline" onclick="window.__awsafBumpServicePrice('${srv.id}', 25)">+25 ر.س</button>`
+                  : ""
+              }
+            </div>
+          </article>
+        `
+          )
+          .join("");
+      }
+
+      function renderOutings() {
+        const container = document.getElementById("outings-list");
+        if (!appState.outings.length) {
+          container.innerHTML = `<div class="empty-state">لا توجد طلعات خارجية حالياً.</div>`;
+          return;
+        }
+        container.innerHTML = appState.outings
+          .map(
+            (out) => `
+          <article class="item-card">
+            <div>
+              ${renderMediaElement(out.media, out.title)}
+              <div style="margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                <h4 style="margin:0; font-size:16px; color:var(--gold-light);">${escapeHtml(out.title)}</h4>
+                <span class="price-tag">${Number(out.price) || 0} ر.س</span>
+              </div>
+              <div class="muted" style="margin-top:4px; color:var(--gold);">📍 ${escapeHtml(out.location)}</div>
+              <p class="muted" style="margin:8px 0 0;">${escapeHtml(out.desc)}</p>
+            </div>
+            <div class="actions-row">
+              <button type="button" class="btn-gold" style="padding:10px 14px; font-size:14px;" onclick="window.__awsafQuickBook('حجز طلعة خارجية', ${JSON.stringify(out.title)})">
+                حجز الطلعة
+              </button>
+            </div>
+          </article>
+        `
+          )
+          .join("");
+      }
+
+      function renderHorses() {
+        const container = document.getElementById("horses-list");
+        if (!appState.horses.length) {
+          container.innerHTML = `<div class="empty-state">لا توجد سجلات خيل حالياً.</div>`;
+          return;
+        }
+        container.innerHTML = appState.horses
+          .map(
+            (hrs) => `
+          <article class="item-card">
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                <h4 style="margin:0; font-size:17px; color:var(--gold-light);">🐴 ${escapeHtml(hrs.name)}</h4>
+                <span class="badge">${escapeHtml(hrs.breed)}</span>
+              </div>
+              <p class="muted" style="margin:10px 0 0;">${escapeHtml(hrs.record)}</p>
+            </div>
+          </article>
+        `
+          )
+          .join("");
+      }
+
+      function populateBookingTargets() {
+        const typeSelect = document.getElementById("booking-type");
+        const targetSelect = document.getElementById("booking-target");
+        if (!typeSelect || !targetSelect) return;
+
+        const currentType = typeSelect.value;
+        let options = [];
+
+        if (currentType === "حجز إعلان / عرض") {
+          options = appState.ads.map((a) => a.title);
+        } else if (currentType === "حجز خدمة / نشاط") {
+          options = appState.services.map((s) => `${s.name} (${Number(s.price) || 0} ر.س)`);
+        } else {
+          options = appState.outings.map((o) => `${o.title} (${Number(o.price) || 0} ر.س)`);
+        }
+
+        if (!options.length) {
+          options = ["حجز عام في مربط أوصاف"];
+        }
+
+        targetSelect.innerHTML = options
+          .map((opt) => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`)
+          .join("");
+      }
+
+      function renderMyBookings() {
+        const container = document.getElementById("my-bookings-list");
+        const visitorName = visitor?.name || "";
+        const mine = appState.bookings.filter((b) => !visitorName || b.visitorName === visitorName);
+
+        if (!mine.length) {
+          container.innerHTML = `<div class="empty-state">لا توجد حجوزات مسجلة باسمك بعد.</div>`;
+          return;
+        }
+
+        container.innerHTML = mine
+          .map(
+            (b) => `
+          <div class="row-item">
+            <div>
+              <div style="font-weight:800; color:var(--gold-light);">
+                ${escapeHtml(b.target)} <span class="badge">${escapeHtml(b.type)}</span>
+              </div>
+              <div class="muted">
+                الاسم: ${escapeHtml(b.visitorName)} (${escapeHtml(b.visitorAge)} سنة) — التاريخ: ${escapeHtml(b.date)}
+                ${b.notes ? ` — ملاحظات: ${escapeHtml(b.notes)}` : ""}
+              </div>
+              <div style="margin-top:4px; font-family:monospace; font-weight:900; color:#8ce9b5;">
+                رقم الحجز: ${escapeHtml(b.code)}
+              </div>
+            </div>
+            <button type="button" class="btn-outline" onclick="window.__awsafCopyText(${JSON.stringify(b.code)})">
+              نسخ الرقم
+            </button>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      function renderTrainerDashboard() {
+        const lockedCard = document.getElementById("trainer-locked-card");
+        const dashCard = document.getElementById("trainer-dashboard");
+
+        if (!trainerUnlocked) {
+          lockedCard.classList.remove("hidden");
+          dashCard.classList.add("hidden");
+          return;
+        }
+
+        lockedCard.classList.add("hidden");
+        dashCard.classList.remove("hidden");
+
+        const bookingsContainer = document.getElementById("trainer-bookings-list");
+        if (!appState.bookings.length) {
+          bookingsContainer.innerHTML = `<div class="empty-state">لا توجد حجوزات في السجل حتى الآن.</div>`;
+        } else {
+          bookingsContainer.innerHTML = appState.bookings
+            .map(
+              (b) => `
+            <div class="row-item">
+              <div>
+                <div style="font-weight:800; color:var(--gold-light);">
+                  <span style="font-family:monospace; color:#8ce9b5;">${escapeHtml(b.code)}</span> — ${escapeHtml(b.target)}
+                </div>
+                <div class="muted">
+                  الزائر: ${escapeHtml(b.visitorName)} (${escapeHtml(b.visitorAge)} سنة) | النوع: ${escapeHtml(b.type)} | التاريخ: ${escapeHtml(b.date)}
+                  ${b.notes ? ` | ${escapeHtml(b.notes)}` : ""}
+                </div>
+              </div>
+              <div class="actions-row">
+                <button type="button" class="btn-outline" onclick="window.__awsafCopyText(${JSON.stringify(b.code)})">نسخ</button>
+                <button type="button" class="btn-danger" onclick="window.__awsafDeleteBooking('${b.id}')">حذف</button>
+              </div>
+            </div>
+          `
+            )
+            .join("");
+        }
+
+        const jsonBox = document.getElementById("json-transfer-box");
+        if (jsonBox && document.activeElement !== jsonBox) {
+          jsonBox.value = JSON.stringify(appState, null, 2);
+        }
+      }
+
+      // أحداث عامة ميسرة للأزرار الداخلية
+      window.__awsafQuickBook = function (bookingType, targetLabel) {
+        const typeEl = document.getElementById("booking-type");
+        const targetEl = document.getElementById("booking-target");
+        const dateEl = document.getElementById("booking-date");
+
+        switchTab("ads");
+        if (typeEl) {
+          typeEl.value = bookingType;
+          populateBookingTargets();
+        }
+        if (targetEl) {
+          const match = Array.from(targetEl.options).find((o) => o.value.includes(targetLabel));
+          if (match) {
+            targetEl.value = match.value;
+          }
+        }
+        if (dateEl && !dateEl.value) {
+          dateEl.value = new Date().toISOString().slice(0, 10);
+        }
+        document.getElementById("booking-form")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast("تم اختيار العنصر في نموذج الحجز");
+      };
+
+      window.__awsafBumpServicePrice = function (serviceId, delta) {
+        if (!trainerUnlocked) return;
+        const item = appState.services.find((s) => s.id === serviceId);
+        if (!item) return;
+        item.price = (Number(item.price) || 0) + Number(delta || 0);
+        persistAllLayers(true);
+        renderServices();
+        populateBookingTargets();
+        showToast(`تم تحديث سعر «${item.name}»`);
+      };
+
+      window.__awsafCopyText = async function (text) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(`تم نسخ الرقم: ${text}`);
+            return;
+          }
+        } catch {}
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand("copy");
+          showToast(`تم نسخ الرقم: ${text}`);
+        } catch {
+          showToast(text);
+        }
+        document.body.removeChild(temp);
+      };
+
+      window.__awsafDeleteBooking = function (bookingId) {
+        if (!trainerUnlocked) return;
+        appState.bookings = appState.bookings.filter((b) => b.id !== bookingId);
+        persistAllLayers(true);
+        renderMyBookings();
+        renderTrainerDashboard();
+        showToast("تم حذف الحجز");
+      };
+
+      function switchTab(tabName) {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === tabName);
+        });
+        document.querySelectorAll(".panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === `tab-${tabName}`);
+        });
+      }
+
+      function openPinModal() {
+        const modal = document.getElementById("pin-modal");
+        const input = document.getElementById("pin-input");
+        const err = document.getElementById("pin-error");
+        err.textContent = "";
+        input.value = "";
+        modal.classList.remove("hidden");
+        setTimeout(() => input.focus(), 60);
+      }
+
+      function closePinModal() {
+        document.getElementById("pin-modal").classList.add("hidden");
+        document.getElementById("pin-error").textContent = "";
+      }
+
+      function showAppShell() {
+        document.getElementById("entry-screen").classList.add("hidden");
+        document.getElementById("app-shell").classList.remove("hidden");
+        renderAll();
+      }
+
+      function showEntryScreen(prefill = null) {
+        document.getElementById("app-shell").classList.add("hidden");
+        document.getElementById("entry-screen").classList.remove("hidden");
+        if (prefill) {
+          document.getElementById("visitor-name").value = prefill.name || "";
+          document.getElementById("visitor-age").value = prefill.age || "";
+        }
+      }
+
+      function bindEvents() {
+        // شاشة الدخول
+        document.getElementById("entry-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById("visitor-name");
+          const ageInput = document.getElementById("visitor-age");
+          const errEl = document.getElementById("entry-error");
+
+          const name = nameInput.value.trim();
+          const age = Number(ageInput.value);
+
+          if (name.length < 2) {
+            errEl.textContent = "يرجى إدخال الاسم بشكل صحيح.";
+            nameInput.focus();
+            return;
+          }
+          if (!age || age < 4 || age > 110) {
+            errEl.textContent = "يرجى إدخال عمر صحيح.";
+            ageInput.focus();
+            return;
+          }
+
+          errEl.textContent = "";
+          saveVisitorProfile({ name, age });
+          persistAllLayers(true);
+          showAppShell();
+          showToast(`أهلاً بك يا ${name}`);
+        });
+
+        // تعديل الاسم / العمر
+        document.getElementById("change-visitor-btn").addEventListener("click", () => {
+          showEntryScreen(visitor);
+        });
+
+        // التبويبات
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            switchTab(btn.dataset.tab);
+          });
+        });
+
+        // تغيير نوع الحجز
+        document.getElementById("booking-type").addEventListener("change", () => {
+          populateBookingTargets();
+        });
+
+        // إصدار حجز جديد
+        document.getElementById("booking-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const type = document.getElementById("booking-type").value;
+          const target = document.getElementById("booking-target").value;
+          const date = document.getElementById("booking-date").value;
+          const notes = document.getElementById("booking-notes").value.trim();
+
+          if (!date) {
+            showToast("يرجى اختيار التاريخ المفضل");
+            return;
+          }
+
+          const code = generateBookingCode();
+          const newBooking = {
+            id: uid("bkg"),
+            code,
+            visitorName: visitor?.name || "زائر",
+            visitorAge: visitor?.age || "",
+            type,
+            target,
+            date,
+            notes,
+            createdAt: new Date().toISOString()
+          };
+
+          appState.bookings.unshift(newBooking);
+          persistAllLayers(true);
+
+          const box = document.getElementById("latest-booking-box");
+          document.getElementById("latest-booking-code").textContent = code;
+          document.getElementById("latest-booking-summary").textContent = `${target} — ${date}`;
+          box.classList.remove("hidden");
+
+          document.getElementById("booking-notes").value = "";
+          renderMyBookings();
+          renderTrainerDashboard();
+          showToast(`تم إصدار رقم الحجز: ${code}`);
+        });
+
+        document.getElementById("copy-latest-code-btn").addEventListener("click", () => {
+          const code = document.getElementById("latest-booking-code").textContent;
+          if (code) window.__awsafCopyText(code);
+        });
+
+        // نافذة رمز المدرب
+        document.getElementById("open-pin-modal-btn").addEventListener("click", openPinModal);
+        document.getElementById("close-pin-modal-btn").addEventListener("click", closePinModal);
+        document.getElementById("pin-modal").addEventListener("click", (e) => {
+          if (e.target.id === "pin-modal") closePinModal();
+        });
+
+        document.getElementById("pin-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const input = document.getElementById("pin-input");
+          const err = document.getElementById("pin-error");
+          if (input.value.trim() === TRAINER_CODE) {
+            trainerUnlocked = true;
+            try {
+              sessionStorage.setItem(STORAGE_KEYS.trainerUnlocked, "1");
+            } catch {}
+            closePinModal();
+            renderServices();
+            renderTrainerDashboard();
+            showToast("تم فتح خانة المدرب");
+          } else {
+            input.value = "";
+            err.textContent = "الرمز غير صحيح، حاول مرة أخرى.";
+            input.focus();
+          }
+        });
+
+        document.getElementById("lock-trainer-btn").addEventListener("click", () => {
+          trainerUnlocked = false;
+          try {
+            sessionStorage.removeItem(STORAGE_KEYS.trainerUnlocked);
+          } catch {}
+          renderServices();
+          renderTrainerDashboard();
+          showToast("تم قفل خانة المدرب");
+        });
+
+        // إضافة إعلان
+        document.getElementById("add-ad-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!trainerUnlocked) return;
+          const title = document.getElementById("ad-title").value.trim();
+          const desc = document.getElementById("ad-desc").value.trim();
+          const media = document.getElementById("ad-media").value.trim();
+          if (!title || !desc) return;
+
+          appState.ads.unshift({ id: uid("ad"), title, desc, media });
+          persistAllLayers(true);
+          renderAds();
+          populateBookingTargets();
+          renderTrainerDashboard();
+          e.target.reset();
+          showToast("تم نشر الإعلان وحفظه");
+        });
+
+        // إضافة خدمة
+        document.getElementById("add-service-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!trainerUnlocked) return;
+          const name = document.getElementById("service-name").value.trim();
+          const price = Number(document.getElementById("service-price").value) || 0;
+          const desc = document.getElementById("service-desc").value.trim();
+          const media = document.getElementById("service-media").value.trim();
+          if (!name || !desc) return;
+
+          appState.services.unshift({ id: uid("srv"), name, price, desc, media });
+          persistAllLayers(true);
+          renderServices();
+          populateBookingTargets();
+          renderTrainerDashboard();
+          e.target.reset();
+          showToast("تمت إضافة الخدمة وحفظها");
+        });
+
+        // إضافة طلعة خارجية
+        document.getElementById("add-outing-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!trainerUnlocked) return;
+          const title = document.getElementById("outing-title").value.trim();
+          const location = document.getElementById("outing-location").value.trim();
+          const price = Number(document.getElementById("outing-price").value) || 0;
+          const desc = document.getElementById("outing-desc").value.trim();
+          if (!title || !location || !desc) return;
+
+          appState.outings.unshift({ id: uid("out"), title, location, price, desc, media: "" });
+          persistAllLayers(true);
+          renderOutings();
+          populateBookingTargets();
+          renderTrainerDashboard();
+          e.target.reset();
+          showToast("تمت إضافة الطلعة وحفظها");
+        });
+
+        // إضافة حصان
+        document.getElementById("add-horse-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!trainerUnlocked) return;
+          const name = document.getElementById("horse-name").value.trim();
+          const breed = document.getElementById("horse-breed").value.trim();
+          const record = document.getElementById("horse-record").value.trim();
+          if (!name || !breed || !record) return;
+
+          appState.horses.unshift({ id: uid("hrs"), name, breed, record });
+          persistAllLayers(true);
+          renderHorses();
+          renderTrainerDashboard();
+          e.target.reset();
+          showToast("تم حفظ سجل الحصان");
+        });
+
+        // تصدير JSON
+        document.getElementById("export-json-btn").addEventListener("click", () => {
+          const jsonText = JSON.stringify(appState, null, 2);
+          document.getElementById("json-transfer-box").value = jsonText;
+          const blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = `awsaf-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast("تم تصدير نسخة JSON");
+        });
+
+        // استيراد ملف JSON
+        document.getElementById("import-json-input").addEventListener("change", (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const parsed = safeParseJson(String(reader.result || ""));
+            if (!parsed) {
+              showToast("ملف JSON غير صالح");
+              return;
+            }
+            appState = normalizeState(parsed);
+            persistAllLayers(true);
+            renderAll();
+            showToast("تمت استعادة البيانات من الملف");
+          };
+          reader.readAsText(file);
+          e.target.value = "";
+        });
+
+        // استعادة من نص JSON
+        document.getElementById("apply-json-text-btn").addEventListener("click", () => {
+          const rawText = document.getElementById("json-transfer-box").value;
+          const parsed = safeParseJson(rawText);
+          if (!parsed) {
+            showToast("النص المدخل ليس JSON صالحاً");
+            return;
+          }
+          appState = normalizeState(parsed);
+          persistAllLayers(true);
+          renderAll();
+          showToast("تم تطبيق نسخة JSON");
+        });
+
+        // مزامنة فورية
+        document.getElementById("force-sync-btn").addEventListener("click", () => {
+          persistAllLayers(false);
+          syncToSupabase();
+          showToast("تم تشغيل المزامنة الفورية");
+        });
+
+        // حفظ فوري عند مغادرة الصفحة أو إخفائها
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "hidden") {
+            persistAllLayers(false);
+          }
+        });
+
+        window.addEventListener("pagehide", () => {
+          persistAllLayers(false);
+        });
+      }
+
+      async function init() {
+        bindEvents();
+
+        try {
+          trainerUnlocked = sessionStorage.getItem(STORAGE_KEYS.trainerUnlocked) === "1";
+        } catch {}
+
+        appState = await loadLocalState();
+        const savedVisitor = await loadVisitorProfile();
+
+        const dateInput = document.getElementById("booking-date");
+        if (dateInput && !dateInput.value) {
+          dateInput.value = new Date().toISOString().slice(0, 10);
+        }
+
+        if (savedVisitor) {
+          visitor = savedVisitor;
+          showAppShell();
+        } else {
+          showEntryScreen();
+        }
+
+        pullFromSupabaseIfNewer();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
